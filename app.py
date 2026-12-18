@@ -13,7 +13,7 @@ MODEL_ID = "openai/gpt-oss-120b"
 
 
 def get_api_key() -> Optional[str]:
-    """Retrieve and validate GROQ_API_KEY from environment."""
+ 
     key = os.getenv("GROQ_API_KEY", "").strip()
     if not key or key == "your_api_key_here":
         return None
@@ -21,16 +21,12 @@ def get_api_key() -> Optional[str]:
 
 
 def get_groq_client(api_key: str) -> Groq:
-    """Create a Groq client using the validated API key."""
+ 
     return Groq(api_key=api_key)
 
 
 def extract_pdf_text(uploaded_file) -> tuple[Optional[str], Optional[str]]:
-    """Extract text from an uploaded PDF file-like object.
 
-    Returns:
-        (extracted_text, error_message)
-    """
     try:
         uploaded_file.seek(0)
         reader = PdfReader(uploaded_file)
@@ -55,7 +51,7 @@ def extract_pdf_text(uploaded_file) -> tuple[Optional[str], Optional[str]]:
 
 
 def extract_txt_text(uploaded_file) -> tuple[Optional[str], Optional[str]]:
-    """Extract UTF-8/fallback text from an uploaded .txt file."""
+
     try:
         uploaded_file.seek(0)
         raw_bytes = uploaded_file.read()
@@ -68,7 +64,7 @@ def extract_txt_text(uploaded_file) -> tuple[Optional[str], Optional[str]]:
 
 
 def count_words(text: str) -> int:
-    """Count whitespace-separated words accurately."""
+
     return len(text.split())
 
 
@@ -78,7 +74,7 @@ def generate_response(
     system_instruction: Optional[str] = None,
     temperature: float = 0.3,
 ) -> tuple[Optional[str], Optional[str]]:
-    """Call Groq safely and return (response_text, error_message)."""
+
     try:
         messages = []
         if system_instruction:
